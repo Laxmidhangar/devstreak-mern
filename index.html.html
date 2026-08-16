@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevStreak — 30 Days MERN Roadmap for Beginners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1117;
+    --panel: #161B22;
+    --panel-2: #1C2129;
+    --border: #30363D;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --green-1: #0E4429;
+    --green-2: #006D32;
+    --green-3: #26A641;
+    --green-4: #39D353;
+    --gold: #D29922;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; opacity:0.35;
+    background-image:
+      linear-gradient(to right, rgba(48,54,61,0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(48,54,61,0.35) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,17,23,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{font-family:var(--mono); font-weight:700; font-size:16px; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:8px; height:8px; background:var(--green-4); border-radius:50%; box-shadow:0 0 8px var(--green-4);}
+  .logo .slash{color:var(--green-4);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  .nav-cta{
+    background:var(--green-4); color:#03170A; font-family:var(--mono); font-weight:700;
+    font-size:13px; padding:9px 16px; border-radius:6px; white-space:nowrap;
+  }
+  @media (max-width:720px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{padding:88px 0 64px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; color:var(--green-4);
+    display:inline-flex; align-items:center; gap:8px; border:1px solid var(--green-2);
+    background:rgba(57,211,83,0.08); padding:6px 12px; border-radius:20px; margin-bottom:24px;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  h1{
+    font-family:var(--mono); font-weight:800; font-size:44px; line-height:1.12;
+    letter-spacing:-0.01em; margin-bottom:20px;
+  }
+  h1 .accent{color:var(--green-4);}
+  @media (max-width:520px){ h1{font-size:32px;} }
+  .hero p.sub{color:var(--muted); font-size:17px; max-width:46ch; margin-bottom:32px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px;}
+  .btn{
+    font-family:var(--mono); font-weight:700; font-size:14px; padding:14px 22px;
+    border-radius:8px; display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--green-4); color:#03170A; box-shadow:0 0 0 1px rgba(57,211,83,0.4);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px -6px rgba(57,211,83,0.5);}
+  .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--muted);}
+  .trustline{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); font-family:var(--mono);}
+  .trustline span{display:flex; align-items:center; gap:6px;}
+  .trustline b{color:var(--text);}
+
+  /* TERMINAL */
+  .terminal{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--border);
+    background:var(--panel-2);
+  }
+  .term-dot{width:11px; height:11px; border-radius:50%;}
+  .term-body{padding:20px; font-family:var(--mono); font-size:13.5px; min-height:230px;}
+  .term-line{color:var(--muted); margin-bottom:10px;}
+  .term-line .prompt{color:var(--green-4);}
+  .term-out{color:var(--text); margin-bottom:6px; white-space:pre;}
+  .cursor{display:inline-block; width:8px; height:15px; background:var(--green-4); vertical-align:middle; animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* SECTION HEADERS */
+  .section{padding:64px 0; border-top:1px solid var(--border);}
+  .section-head{max-width:640px; margin-bottom:40px;}
+  .kicker{font-family:var(--mono); font-size:12px; color:var(--gold); letter-spacing:0.1em; margin-bottom:10px;}
+  h2{font-family:var(--mono); font-size:28px; font-weight:700; margin-bottom:12px;}
+  .section-head p{color:var(--muted); font-size:15.5px;}
+
+  /* CONTRIBUTION GRID SIGNATURE */
+  .streak-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:28px;
+  }
+  .streak-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:18px; flex-wrap:wrap; gap:8px;}
+  .streak-top .count{font-family:var(--mono); font-size:14px; color:var(--muted);}
+  .streak-top .count b{color:var(--text);}
+  .grid30{
+    display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; margin-bottom:18px;
+  }
+  @media (max-width:560px){ .grid30{grid-template-columns:repeat(6,1fr);} }
+  .cell{
+    aspect-ratio:1; border-radius:4px; position:relative; cursor:default;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:9px; color:rgba(255,255,255,0.55);
+    transition:transform .12s ease;
+  }
+  .cell:hover{transform:scale(1.18); z-index:2;}
+  .w1{background:var(--green-1);}
+  .w2{background:var(--green-2);}
+  .w3{background:var(--green-3);}
+  .w4{background:var(--green-4); color:#03170A; font-weight:700;}
+  .legend{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--muted); flex-wrap:wrap;}
+  .legend .sq{width:11px; height:11px; border-radius:3px; display:inline-block; margin-right:5px; vertical-align:-1px;}
+
+  /* FEATURE CARDS */
+  .cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:820px){ .cards3{grid-template-columns:1fr;} }
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:22px;
+  }
+  .card .num{font-family:var(--mono); color:var(--green-4); font-size:12px; margin-bottom:10px;}
+  .card h3{font-size:16px; margin-bottom:8px; font-weight:700;}
+  .card p{color:var(--muted); font-size:14px;}
+
+  /* CURRICULUM ACCORDION */
+  .week{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:12px; overflow:hidden;
+  }
+  .week-head{
+    display:flex; align-items:center; justify-content:space-between; padding:18px 20px; cursor:pointer;
+  }
+  .week-head-left{display:flex; align-items:center; gap:14px;}
+  .week-badge{
+    font-family:var(--mono); font-size:11px; font-weight:700; padding:5px 10px; border-radius:5px; color:#03170A;
+  }
+  .week-head h3{font-size:15.5px; font-weight:600;}
+  .week-head .chev{color:var(--muted); transition:transform .2s ease; font-family:var(--mono);}
+  .week.open .chev{transform:rotate(90deg);}
+  .week-days{max-height:0; overflow:hidden; transition:max-height .28s ease;}
+  .week-days ul{list-style:none; padding:0 20px 18px 20px;}
+  .week-days li{
+    font-size:13.5px; color:var(--muted); padding:7px 0 7px 26px; position:relative; border-top:1px solid var(--border);
+  }
+  .week-days li:first-child{border-top:none;}
+  .week-days li b{color:var(--text); font-family:var(--mono); font-weight:600; margin-right:8px;}
+
+  /* PRICING */
+  .price-wrap{display:flex; justify-content:center;}
+  .price-card{
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--green-2); border-radius:14px; padding:36px; max-width:420px; width:100%;
+    position:relative; overflow:hidden;
+  }
+  .price-card::before{
+    content:''; position:absolute; top:-40%; right:-30%; width:220px; height:220px;
+    background:radial-gradient(circle, rgba(57,211,83,0.18), transparent 70%);
+  }
+  .price-badge{
+    font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid rgba(210,153,34,0.4);
+    background:rgba(210,153,34,0.08); padding:5px 10px; border-radius:20px; display:inline-block; margin-bottom:18px;
+  }
+  .price{font-family:var(--mono); font-size:44px; font-weight:800; margin-bottom:4px;}
+  .price span{font-size:16px; color:var(--muted); font-weight:500; text-decoration:line-through; margin-left:10px;}
+  .price-card .desc{color:var(--muted); font-size:13.5px; margin-bottom:22px;}
+  .price-list{list-style:none; margin-bottom:26px;}
+  .price-list li{display:flex; gap:10px; font-size:14px; padding:7px 0; color:var(--text);}
+  .price-list li .tick{color:var(--green-4); font-family:var(--mono); font-weight:700;}
+  .price-card .btn{width:100%; justify-content:center;}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--border); padding:18px 0;}
+  .faq-q{display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; font-size:15px;}
+  .faq-q .chev{color:var(--muted); font-family:var(--mono); transition:transform .2s ease;}
+  .faq-item.open .chev{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease; color:var(--muted); font-size:14px;}
+  .faq-a p{padding-top:12px;}
+
+  /* FOOTER CTA */
+  .footer-cta{
+    text-align:center; padding:70px 24px; border-top:1px solid var(--border);
+  }
+  .footer-cta h2{font-size:26px; margin-bottom:14px;}
+  .footer-cta p{color:var(--muted); margin-bottom:26px;}
+  footer{border-top:1px solid var(--border); padding:26px 24px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>devstreak<span class="slash">/</span>mern</div>
+    <div class="navlinks">
+      <a href="#streak">The Roadmap</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#pricing" class="nav-cta">Get the Roadmap →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot" style="width:6px;height:6px;background:var(--green-4);border-radius:50%;"></span> 30-DAY LEARNING SPRINT</div>
+      <h1>Ship your first full-stack <span class="accent">MERN</span> app in 30 days.</h1>
+      <p class="sub">A day-by-day roadmap for beginners — JavaScript to a deployed MongoDB + Express + React + Node app, with 5 real projects and zero guesswork about what to learn next.</p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">Get the full roadmap →</a>
+        <a href="#sample" class="btn btn-ghost">Download free sample</a>
+      </div>
+      <div class="trustline">
+        <span>📄 <b>44</b> pages</span>
+        <span>🧩 <b>5</b> real projects</span>
+        <span>🚀 <b>1</b> deployed capstone</span>
+        <span>💼 <b>15</b> interview Qs</span>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot" style="background:#FF5F56;"></div>
+        <div class="term-dot" style="background:#FFBD2E;"></div>
+        <div class="term-dot" style="background:#27C93F;"></div>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> npx devstreak start --stack mern</div>
+        <div class="term-out" id="typed"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="streak">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">// THE STRUCTURE</div>
+      <h2>30 squares. One for every day.</h2>
+      <p>Each day builds on the last — Week 1 lays the JavaScript &amp; Node foundation, Week 4 ends with a live, deployed capstone. Hover a square on the site to see what each day covers.</p>
+    </div>
+    <div class="streak-card">
+      <div class="streak-top">
+        <div class="legend">
+          <span><span class="sq" style="background:var(--green-1);"></span>Week 1 — JS &amp; Node</span>
+          <span><span class="sq" style="background:var(--green-2);"></span>Week 2 — Express &amp; MongoDB</span>
+          <span><span class="sq" style="background:var(--green-3);"></span>Week 3 — React</span>
+          <span><span class="sq" style="background:var(--green-4);"></span>Week 4 — Integration &amp; Capstone</span>
+        </div>
+        <div class="count">Progress: <b>30 / 30 days mapped</b></div>
+      </div>
+      <div class="grid30" id="grid30"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">// WHAT YOU GET</div>
+      <h2>Not just theory. A build-along plan.</h2>
+      <p>Every day has a clear goal, concrete tasks, and a tip — plus space to track your own notes and progress.</p>
+    </div>
+    <div class="cards3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Daily breakdown</h3>
+        <p>What to learn, what to build, and one practical tip — every single day, no filler.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>5 real projects</h3>
+        <p>A CLI app, a Task Manager API, a Movie Explorer app, and a full-stack capstone you deploy live.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Bonus chapters</h3>
+        <p>6 portfolio project ideas, 15 interview questions, a deployment cheat sheet, and resume tips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="curriculum">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">// CURRICULUM</div>
+      <h2>Four weeks, one clear path.</h2>
+      <p>Click a week to see the daily topics.</p>
+    </div>
+    <div id="weeks"></div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center; margin:0 auto 40px;">
+      <div class="kicker" style="text-align:center;">// PRICING</div>
+      <h2>One-time payment. Lifetime access.</h2>
+      <p style="margin:0 auto;">No subscriptions. Download the PDF and keep it forever.</p>
+    </div>
+    <div class="price-wrap">
+      <div class="price-card">
+        <div class="price-badge">LAUNCH PRICE — LIMITED</div>
+        <div class="price">₹249 <span>₹699</span></div>
+        <div class="desc">One-time purchase · Instant PDF download · Lifetime updates</div>
+        <ul class="price-list">
+          <li><span class="tick">✓</span> Full 44-page roadmap (Days 1–30)</li>
+          <li><span class="tick">✓</span> 5 real projects + 1 deployed capstone</li>
+          <li><span class="tick">✓</span> 15 interview questions with answers</li>
+          <li><span class="tick">✓</span> Deployment cheat sheet</li>
+          <li><span class="tick">✓</span> Resume &amp; portfolio tips</li>
+          <li><span class="tick">✓</span> Free lifetime updates to future editions</li>
+        </ul>
+        <a href="https://laxmidhangar.gumroad.com/l/tzmjbn" class="btn btn-primary" target="_blank" rel="noopener">Buy now — ₹249 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sample">
+  <div class="wrap" style="text-align:center;">
+    <div class="kicker" style="justify-content:center; display:flex;">// NOT SURE YET?</div>
+    <h2 style="margin-bottom:10px;">Try the first 3 days for free.</h2>
+    <p style="color:var(--muted); margin-bottom:22px;">No email required. See the exact format before you buy.</p>
+    <a href="https://laxmidhangar.gumroad.com/l/wdpnq" class="btn btn-ghost" target="_blank" rel="noopener">Download free 3-day sample →</a>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap" style="max-width:720px;">
+    <div class="section-head">
+      <div class="kicker">// FAQ</div>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div id="faqlist"></div>
+  </div>
+</section>
+
+<div class="footer-cta">
+  <h2>Your GitHub graph starts filling in Day 1.</h2>
+  <p>30 days from now you could have 5 projects and one deployed app to show for it.</p>
+  <a href="#pricing" class="btn btn-primary">Get the roadmap — ₹249 →</a>
+</div>
+
+<footer>
+  devstreak/mern — 30 Days MERN Roadmap for Beginners · Edition 1.0
+</footer>
+
+<script>
+// Terminal typing animation
+const lines = [
+"✓ installing curriculum...",
+"✓ 30 days mapped",
+"✓ 5 projects included",
+"✓ 1 deployable capstone",
+"",
+"ready. day 01 starts now_"
+];
+const el = document.getElementById('typed');
+let li = 0, ci = 0;
+function typeStep(){
+  if(li >= lines.length){ el.innerHTML += '<span class="cursor"></span>'; return; }
+  const line = lines[li];
+  if(ci <= line.length){
+    let html = '';
+    for(let i=0;i<li;i++) html += lines[i] + '\n';
+    html += line.slice(0, ci);
+    el.textContent = html;
+    ci++;
+    setTimeout(typeStep, 18);
+  } else {
+    li++; ci = 0;
+    setTimeout(typeStep, 120);
+  }
+}
+typeStep();
+
+// Contribution grid (30 days)
+const weekOf = d => d<=7?1:d<=14?2:d<=21?3:4;
+const dayTitles = {
+  1:"Dev Environment & JS Refresher",2:"Functions & ES6+",3:"Arrays, Objects & Destructuring",
+  4:"Async JavaScript",5:"Node.js Basics",6:"Building a Server with HTTP",7:"PROJECT: CLI Notes App",
+  8:"Express.js Basics",9:"REST API Design",10:"MongoDB Fundamentals",11:"Mongoose Schemas & Models",
+  12:"Full CRUD REST API",13:"Authentication Basics",14:"PROJECT: Task Manager API",
+  15:"React Basics — Components & JSX",16:"State & useState",17:"useEffect & Side Effects",
+  18:"Forms & Controlled Inputs",19:"React Router",20:"Context API & Lifting State",21:"PROJECT: Movie Explorer App",
+  22:"Connecting React to Express",23:"Auth Flow in React",24:"File Uploads & Media",
+  25:"Scalable State Management",26:"Styling Like a Pro",27:"Validation & Testing Basics",
+  28:"Deployment Day",29:"CAPSTONE: Build Day 1",30:"CAPSTONE: Ship It"
+};
+const grid = document.getElementById('grid30');
+for(let d=1; d<=30; d++){
+  const w = weekOf(d);
+  const cell = document.createElement('div');
+  cell.className = 'cell w'+w;
+  cell.textContent = d;
+  cell.title = 'Day '+d+' — '+dayTitles[d];
+  grid.appendChild(cell);
+}
+
+// Curriculum accordion
+const weeksData = [
+  {n:1, name:"JavaScript & Node.js Foundations", color:"var(--green-1)", range:[1,7]},
+  {n:2, name:"Express.js & MongoDB", color:"var(--green-2)", range:[8,14]},
+  {n:3, name:"React Fundamentals", color:"var(--green-3)", range:[15,21]},
+  {n:4, name:"Full MERN Integration & Capstone", color:"var(--green-4)", range:[22,30]},
+];
+const weeksEl = document.getElementById('weeks');
+weeksData.forEach(w=>{
+  const div = document.createElement('div');
+  div.className = 'week';
+  const badgeTextColor = w.n===4 ? '#03170A' : '#03170A';
+  let daysHtml = '';
+  for(let d=w.range[0]; d<=w.range[1]; d++){
+    daysHtml += `<li><b>Day ${String(d).padStart(2,'0')}</b>${dayTitles[d]}</li>`;
+  }
+  div.innerHTML = `
+    <div class="week-head">
+      <div class="week-head-left">
+        <div class="week-badge" style="background:${w.color}; color:${badgeTextColor};">WEEK ${w.n}</div>
+        <h3>${w.name}</h3>
+      </div>
+      <div class="chev">▸</div>
+    </div>
+    <div class="week-days"><ul>${daysHtml}</ul></div>
+  `;
+  const head = div.querySelector('.week-head');
+  const body = div.querySelector('.week-days');
+  head.addEventListener('click', ()=>{
+    const isOpen = div.classList.contains('open');
+    document.querySelectorAll('.week').forEach(x=>{x.classList.remove('open'); x.querySelector('.week-days').style.maxHeight=null;});
+    if(!isOpen){ div.classList.add('open'); body.style.maxHeight = body.scrollHeight+'px'; }
+  });
+  weeksEl.appendChild(div);
+});
+
+// FAQ accordion
+const faqs = [
+  ["Do I need prior coding experience?", "Basic HTML/CSS and beginner-level JavaScript is enough. Each concept is explained before it's used."],
+  ["How much time do I need per day?", "About 1–2 focused hours a day. You can also go slower — the roadmap has no expiry."],
+  ["Is this a video course?", "No — it's a 44-page structured PDF guide with daily tasks, projects, and a workbook-style notes section, meant to be a companion while you code."],
+  ["What if I get stuck on a topic?", "Each day links the specific concept to learn (e.g. 'useEffect hook') so you can look up official docs or tutorials for that exact topic — the roadmap tells you what and when, not just links."],
+  ["Do I get updates if the roadmap changes?", "Yes — every purchase includes free access to future editions."],
+  ["Is there a refund policy?", "If the content isn't a fit for you, reach out within 48 hours of purchase for a refund."],
+];
+const faqlist = document.getElementById('faqlist');
+faqs.forEach(([q,a])=>{
+  const item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML = `<div class="faq-q"><span>${q}</span><span class="chev">+</span></div><div class="faq-a"><p>${a}</p></div>`;
+  const qEl = item.querySelector('.faq-q');
+  const aEl = item.querySelector('.faq-a');
+  qEl.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('open'); x.querySelector('.faq-a').style.maxHeight=null;});
+    if(!isOpen){ item.classList.add('open'); aEl.style.maxHeight = aEl.scrollHeight+'px'; }
+  });
+});
+</script>
+
+</body>
+</html>
